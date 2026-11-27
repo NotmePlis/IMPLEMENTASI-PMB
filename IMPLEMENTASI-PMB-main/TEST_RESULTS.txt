@@ -1,0 +1,90 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-7.4.3, pluggy-1.7.0 -- /tmp/pmb-review-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/b167f03d9ba0/completed/IMPLEMENTASI-PMB-main
+configfile: pytest.ini
+plugins: asyncio-0.21.1, cov-4.1.0, anyio-3.7.1
+asyncio: mode=Mode.STRICT
+collecting ... collected 55 items
+
+tests/test_completeness.py::test_database_rejects_invalid_direct_insert[email-invalid-email] PASSED [  1%]
+tests/test_completeness.py::test_database_rejects_invalid_direct_insert[phone-abc] PASSED [  3%]
+tests/test_completeness.py::test_database_rejects_invalid_direct_insert[status-INVALID] PASSED [  5%]
+tests/test_completeness.py::test_database_rejects_invalid_direct_insert[program_studi_id-999] PASSED [  7%]
+tests/test_completeness.py::test_database_rejects_invalid_direct_insert[jalur_masuk_id-999] PASSED [  9%]
+tests/test_completeness.py::test_database_duplicate_email PASSED         [ 10%]
+tests/test_completeness.py::test_migration_rollback_and_upgrade PASSED   [ 12%]
+tests/test_completeness.py::test_invalid_registration_returns_400[phone-123] PASSED [ 14%]
+tests/test_completeness.py::test_invalid_registration_returns_400[email-invalid] PASSED [ 16%]
+tests/test_completeness.py::test_invalid_prodi_cannot_later_break_approval PASSED [ 18%]
+tests/test_completeness.py::test_swagger_and_health PASSED               [ 20%]
+tests/test_completeness.py::test_nim_multi_process_sequential_and_idempotent PASSED [ 21%]
+tests/test_completeness.py::test_allocation_and_approval_rollback_together PASSED [ 23%]
+tests/test_completeness.py::test_deleted_registration_does_not_reuse_number PASSED [ 25%]
+tests/test_completeness.py::test_migrate_legacy_database_preserves_rows PASSED [ 27%]
+tests/test_completeness.py::test_concurrent_api_approvals PASSED         [ 29%]
+tests/test_pmb.py::TestMasterData::test_create_program_studi PASSED      [ 30%]
+tests/test_pmb.py::TestMasterData::test_create_program_studi_duplicate_kode PASSED [ 32%]
+tests/test_pmb.py::TestMasterData::test_list_program_studi PASSED        [ 34%]
+tests/test_pmb.py::TestMasterData::test_create_jalur_masuk PASSED        [ 36%]
+tests/test_pmb.py::TestMasterData::test_list_jalur_masuk PASSED          [ 38%]
+tests/test_pmb.py::TestPMBRegistration::test_register_success PASSED     [ 40%]
+tests/test_pmb.py::TestPMBRegistration::test_register_duplicate_email PASSED [ 41%]
+tests/test_pmb.py::TestPMBRegistration::test_register_invalid_email PASSED [ 43%]
+tests/test_pmb.py::TestPMBRegistration::test_register_invalid_phone_format PASSED [ 45%]
+tests/test_pmb.py::TestPMBRegistration::test_register_valid_phone_formats PASSED [ 47%]
+tests/test_pmb.py::TestPMBRegistration::test_register_invalid_program_studi PASSED [ 49%]
+tests/test_pmb.py::TestPMBRegistration::test_register_invalid_jalur_masuk PASSED [ 50%]
+tests/test_pmb.py::TestPMBRegistration::test_register_nama_terlalu_pendek PASSED [ 52%]
+tests/test_pmb.py::TestPMBApproval::test_approve_and_generate_nim_success PASSED [ 54%]
+tests/test_pmb.py::TestPMBApproval::test_approve_idempotent_no_duplicate_nim PASSED [ 56%]
+tests/test_pmb.py::TestPMBApproval::test_approve_nim_sequential PASSED   [ 58%]
+tests/test_pmb.py::TestPMBApproval::test_approve_not_found PASSED        [ 60%]
+tests/test_pmb.py::TestPMBStatus::test_get_registration_status_success PASSED [ 61%]
+tests/test_pmb.py::TestPMBStatus::test_get_registration_status_not_found PASSED [ 63%]
+tests/test_pmb.py::TestPMBStatistics::test_get_stats_empty PASSED        [ 65%]
+tests/test_pmb.py::TestPMBStatistics::test_get_stats_with_data PASSED    [ 67%]
+tests/test_pmb.py::TestIntegration::test_full_workflow PASSED            [ 69%]
+tests/test_utils.py::TestNIMGenerator::test_generate_nim_format PASSED   [ 70%]
+tests/test_utils.py::TestNIMGenerator::test_generate_nim_idempotent PASSED [ 72%]
+tests/test_utils.py::TestNIMGenerator::test_generate_nim_sequential PASSED [ 74%]
+tests/test_utils.py::TestNIMGenerator::test_generate_nim_invalid_tahun PASSED [ 76%]
+tests/test_utils.py::TestNIMGenerator::test_generate_nim_invalid_kode_prodi PASSED [ 78%]
+tests/test_utils.py::TestNIMGenerator::test_validate_nim_format_valid PASSED [ 80%]
+tests/test_utils.py::TestNIMGenerator::test_validate_nim_format_invalid PASSED [ 81%]
+tests/test_utils.py::TestNIMGenerator::test_parse_nim_valid PASSED       [ 83%]
+tests/test_utils.py::TestNIMGenerator::test_parse_nim_invalid PASSED     [ 85%]
+tests/test_utils.py::TestValidators::test_validate_email_valid PASSED    [ 87%]
+tests/test_utils.py::TestValidators::test_validate_email_invalid PASSED  [ 89%]
+tests/test_utils.py::TestValidators::test_validate_phone_indonesia_valid PASSED [ 90%]
+tests/test_utils.py::TestValidators::test_validate_phone_indonesia_invalid PASSED [ 92%]
+tests/test_utils.py::TestValidators::test_normalize_phone_with_0 PASSED  [ 94%]
+tests/test_utils.py::TestValidators::test_normalize_phone_with_62 PASSED [ 96%]
+tests/test_utils.py::TestValidators::test_normalize_phone_with_plus62 PASSED [ 98%]
+tests/test_utils.py::TestValidators::test_normalize_phone_invalid PASSED [100%]
+
+---------- coverage: platform linux, python 3.12.14-final-0 ----------
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+app/__init__.py                     0      0   100%
+app/config.py                      11      0   100%
+app/database.py                    24     13    46%   15-17, 29-33, 38-43
+app/main.py                        23      0   100%
+app/models/__init__.py              5      0   100%
+app/models/calon_mahasiswa.py      29      1    97%   45
+app/models/jalur_masuk.py          12      1    92%   18
+app/models/nim_sequence.py          7      0   100%
+app/models/program_studi.py        14      1    93%   21
+app/routers/__init__.py             0      0   100%
+app/routers/master_data.py         44      9    80%   43-49, 60, 85-91
+app/routers/pmb.py                 97     27    72%   62, 82-84, 148-150, 187-206, 266-280
+app/schemas/__init__.py           111      7    94%   87, 105-110
+app/utils/__init__.py               0      0   100%
+app/utils/nim_generator.py         42      4    90%   15, 29, 33, 44
+app/utils/validators.py            21      3    86%   33-36
+-------------------------------------------------------------
+TOTAL                             440     66    85%
+
+Required test coverage of 80% reached. Total coverage: 85.00%
+
+============================== 55 passed in 7.26s ==============================
